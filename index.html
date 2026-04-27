@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Canvas Notes</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">AC</div>
+          <div>
+            <div class="brand-title">AI Canvas</div>
+            <div class="brand-subtitle">Creative Workspace</div>
+          </div>
+        </div>
+
+        <div class="toolbar" aria-label="Canvas tools">
+          <button class="tool-button is-active" data-tool="select" title="选择">
+            <span aria-hidden="true">↖</span>
+          </button>
+          <button class="tool-button" data-tool="frame" title="框选">
+            <span aria-hidden="true">□</span>
+          </button>
+          <button class="tool-button" data-action="add-text" title="文本">
+            <span aria-hidden="true">T</span>
+          </button>
+          <button class="tool-button" data-action="add-link" title="链接">
+            <span aria-hidden="true">🔗</span>
+          </button>
+          <button class="tool-button" data-action="add-image" title="图片">
+            <span aria-hidden="true">▧</span>
+          </button>
+          <button class="tool-button" data-action="create-folder" title="创建 Folder" disabled>
+            <span aria-hidden="true">▣</span>
+          </button>
+        </div>
+
+        <div class="mode-switch" aria-label="Organize mode">
+          <button class="mode-button is-active" data-mode="relevance">相关性</button>
+          <button class="mode-button" data-mode="time">时间</button>
+        </div>
+
+        <div class="topbar-actions">
+          <select id="aiSelector" class="ai-selector" aria-label="AI selector"></select>
+          <button class="plain-button" data-action="open-ai-settings">AI 设置</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="time-panel" id="timePanel" aria-label="Timeline"></aside>
+        <section class="canvas-shell">
+          <div class="canvas-status">
+            <span id="zoomLabel">100%</span>
+            <span id="selectionLabel">0 selected</span>
+          </div>
+          <div id="canvasViewport" class="canvas-viewport">
+            <div id="canvasWorld" class="canvas-world"></div>
+            <div id="selectionBox" class="selection-box" hidden></div>
+          </div>
+        </section>
+        <aside class="inspector" id="inspector">
+          <div class="inspector-empty">
+            <div class="empty-title">选择一个节点</div>
+            <div class="empty-copy">查看属性、资料和 AI 任务。</div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <input id="imageInput" type="file" accept="image/*" hidden />
+
+    <dialog id="aiDialog" class="dialog">
+      <form method="dialog" class="dialog-card" id="aiForm">
+        <div class="dialog-head">
+          <div>
+            <div class="dialog-title">AI 设置</div>
+            <div class="dialog-subtitle">OpenAI-compatible endpoint</div>
+          </div>
+          <button class="icon-button" value="cancel" title="关闭">×</button>
+        </div>
+        <label>
+          名称
+          <input id="aiName" type="text" placeholder="Research AI" />
+        </label>
+        <label>
+          API URL
+          <input id="aiUrl" type="url" placeholder="https://api.example.com/v1/chat/completions" />
+        </label>
+        <label>
+          API Key
+          <input id="aiKey" type="password" placeholder="sk-..." />
+        </label>
+        <label>
+          Model
+          <input id="aiModel" type="text" placeholder="gpt-4.1-mini" />
+        </label>
+        <label>
+          System Prompt
+          <textarea id="aiSystem" rows="4" placeholder="你是一个研究型 AI，会基于用户选择的资料输出结构化洞察。"></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button class="plain-button" value="cancel" type="button" data-action="close-ai-dialog">取消</button>
+          <button class="primary-button" value="default" type="submit">保存 AI</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
